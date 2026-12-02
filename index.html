@@ -3,12 +3,186 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>準備中</title>
-  <style>
-    body{margin:0;min-height:100svh;display:grid;place-items:center;background:#fffaf3;color:#513021;font-family:system-ui,sans-serif}
-    main{text-align:center;padding:32px}h1{font-size:24px;font-weight:600}
-  </style>
+  <meta name="theme-color" content="#fff9ee">
+  <meta name="description" content="見つけよう、次の推し。気になるジャンルや配信予定から、OTOBANANAの参加配信者を見つけよう。">
+  <meta name="robots" content="noindex, nofollow" id="robots-meta">
+  <meta property="og:title" content="見つけよう、次の推し｜参加配信者紹介">
+  <meta property="og:description" content="参加配信者のジャンル・配信予定・メッセージをご紹介。">
+  <meta property="og:type" content="website">
+  <title>見つけよう、次の推し｜参加配信者紹介</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="participants.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
-<body><main><h1>準備中です</h1></main></body>
+<body data-mobile-columns="2">
+  <a class="skip-link" href="#participants">参加配信者へスキップ</a>
+  <div class="top-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 62" preserveAspectRatio="none"><path d="M0 0h1440v34c-52 12-79-37-132-16s-54 29-112 9-71 30-125 10-65-30-119-11-60-25-115-9-58 8-108-3-58 26-111 7-65-15-117 5-55-25-109-7-67 22-118 5-69 24-120 12-62-18-102 2S28 61 0 57Z" fill="currentColor"/></svg>
+  </div>
+  <header class="page-header wrap">
+    <div class="utility-row">
+      <a id="event-link" class="back-link" href="https://otobanana.com/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg><span>OTOBANANAへ</span></a>
+      <span class="demo-label" id="demo-label"><span class="demo-dot"></span>掲載サンプル</span>
+    </div>
+    <div class="hero">
+      <div class="confetti" aria-hidden="true"><i class="shape diamond coral a"></i><i class="shape triangle blue b"></i><i class="shape star yellow c"></i><i class="shape dot coral d"></i><i class="shape triangle aqua e"></i><i class="shape star coral f"></i><i class="shape dot yellow g"></i><i class="shape diamond yellow h"></i></div>
+      <h1><span class="title-first">見つけよう<span class="title-comma">、</span></span><span class="title-last">次の推し<svg class="hero-mic" viewBox="0 0 58 84" aria-hidden="true"><g transform="rotate(13 29 42)"><rect x="16" y="4" width="26" height="48" rx="13" fill="#ffcb54" stroke="#553121" stroke-width="3.5"/><path d="M23 18h8M23 27h8M23 36h8" stroke="#fff5ce" stroke-width="3" stroke-linecap="round"/><path d="M9 38v5c0 12 9 21 20 21s20-9 20-21v-5M29 64v12M20 77h18" fill="none" stroke="#786f67" stroke-width="5" stroke-linecap="round"/></g></svg></span></h1>
+      <h2 class="hero-subtitle">参加配信者紹介</h2>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="discovery" aria-labelledby="discovery-title">
+      <div class="discovery-top">
+        <h2 id="discovery-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/></svg>気になる配信者を探す</h2>
+        <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">名前・ジャンルで検索</span><input id="name-search" type="search" placeholder="名前・ジャンルで検索" autocomplete="off" spellcheck="false" disabled data-requires-script></label>
+      </div>
+      <details class="filter-details" id="filter-details">
+        <summary><span>条件で絞り込む</span><span id="active-filter-count" class="active-filter-count" hidden></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="filter-options">
+          <div class="filter-line"><span class="filter-label" id="gender-label">性別</span><div class="chip-list" id="gender-filters" role="group" aria-labelledby="gender-label"><!-- STATIC_GENDER_START -->
+<button class="filter-chip" type="button" data-filter-value="all" aria-pressed="true" disabled>すべて</button>
+<button class="filter-chip" type="button" data-filter-value="女性" aria-pressed="false" disabled>女性</button>
+<button class="filter-chip" type="button" data-filter-value="男性" aria-pressed="false" disabled>男性</button>
+<button class="filter-chip" type="button" data-filter-value="未回答" aria-pressed="false" disabled>未回答</button>
+<!-- STATIC_GENDER_END --></div></div>
+          <div class="filter-line"><span class="filter-label" id="genre-label">ジャンル</span><div class="chip-list" id="genre-filters" role="group" aria-labelledby="genre-label"><!-- STATIC_GENRE_START -->
+<button class="filter-chip" type="button" data-filter-value="all" aria-pressed="true" disabled>すべて</button>
+<button class="filter-chip" type="button" data-filter-value="雑談" aria-pressed="false" disabled>#雑談</button>
+<button class="filter-chip" type="button" data-filter-value="猥談" aria-pressed="false" disabled>#猥談</button>
+<button class="filter-chip" type="button" data-filter-value="オナニー" aria-pressed="false" disabled>#オナニー</button>
+<button class="filter-chip" type="button" data-filter-value="ASMR・シチュボ" aria-pressed="false" disabled>#ASMR・シチュボ</button>
+<button class="filter-chip" type="button" data-filter-value="オナサポ" aria-pressed="false" disabled>#オナサポ</button>
+<button class="filter-chip" type="button" data-filter-value="S・M" aria-pressed="false" disabled>#S・M</button>
+<button class="filter-chip" type="button" data-filter-value="リアセ" aria-pressed="false" disabled>#リアセ</button>
+<button class="filter-chip" type="button" data-filter-value="その他" aria-pressed="false" disabled>#その他</button>
+<!-- STATIC_GENRE_END --></div></div>
+          <div class="filter-line date-filter-line"><span class="filter-label" id="date-label">配信日</span><div class="chip-list date-chips" id="date-filters" role="group" aria-labelledby="date-label"><!-- STATIC_DATE_START -->
+<button class="filter-chip" type="button" data-filter-value="all" aria-pressed="true" disabled>すべて</button>
+<button class="filter-chip" type="button" data-filter-value="2026-12-04" aria-pressed="false" disabled>12/4（金）</button>
+<button class="filter-chip" type="button" data-filter-value="2026-12-05" aria-pressed="false" disabled>12/5（土）</button>
+<button class="filter-chip" type="button" data-filter-value="2026-12-06" aria-pressed="false" disabled>12/6（日）</button>
+<button class="filter-chip" type="button" data-filter-value="2026-12-07" aria-pressed="false" disabled>12/7（月）</button>
+<button class="filter-chip" type="button" data-filter-value="2026-12-08" aria-pressed="false" disabled>12/8（火）</button>
+<button class="filter-chip" type="button" data-filter-value="2026-12-09" aria-pressed="false" disabled>12/9（水）</button>
+<button class="filter-chip" type="button" data-filter-value="2026-12-10" aria-pressed="false" disabled>12/10（木）</button>
+<!-- STATIC_DATE_END --></div></div>
+        </div>
+      </details>
+      <p id="interaction-notice" class="interaction-notice" role="status">検索・絞り込みを使うには、このページをSafariやBraveなどのブラウザで開いてください。</p>
+    </section>
+    <div class="results-toolbar">
+      <div class="result-summary">
+        <p id="result-count" class="result-count" aria-live="polite" aria-atomic="true"><!-- STATIC_COUNT_START -->
+<strong>6</strong>人 / 全6人
+<!-- STATIC_COUNT_END --></p>
+        <div class="mobile-view-controls" role="group" aria-label="スマホの列数">
+          <button class="view-button" type="button" data-columns="1" aria-pressed="false" disabled data-requires-script>1列</button>
+          <button class="view-button" type="button" data-columns="2" aria-pressed="true" disabled data-requires-script>2列</button>
+        </div>
+      </div>
+      <div class="result-actions"><button id="reset-filters" class="reset-button" type="button" hidden>絞り込みを解除</button><span class="shuffle-note" id="shuffle-note" hidden>表示順はランダムです</span></div>
+    </div>
+    <p class="sample-note" id="sample-note">参加者・配信予定は掲載イメージ用のサンプルです。</p>
+    <section id="participants" class="participant-grid" aria-label="参加配信者一覧" tabindex="-1"><!-- STATIC_PARTICIPANTS_START -->
+<article class="participant-card" data-participant-id="demo01">
+  <div class="avatar-container"><span class="avatar-sample avatar-sample--sun" role="img" aria-label="掲載イメージ用のサンプルアイコン"></span></div>
+  <h3 class="participant-name">サンプル 01</h3>
+  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--female"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 8a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 13v8M8 17h8"/></svg><span>女性</span></span><span class="participant-tag">#雑談</span><span class="participant-tag">#ASMR・シチュボ</span></div>
+  <div class="schedule-section"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h1M15 14h1M8 17h1"/></svg>配信予定</h4>
+    <ul class="schedule-list" id="schedule-static-0"><li><time datetime="2026-12-05T21:00:00+09:00"><span class="schedule-date">12/5(土)</span><span class="schedule-time">21:00〜</span></time></li><li><time datetime="2026-12-06T20:00:00+09:00"><span class="schedule-date">12/6(日)</span><span class="schedule-time">20:00〜</span></time></li><li><time datetime="2026-12-08T22:00:00+09:00"><span class="schedule-date">12/8(火)</span><span class="schedule-time">22:00〜</span></time></li><li><time datetime="2026-12-09T21:00:00+09:00"><span class="schedule-date">12/9(水)</span><span class="schedule-time">21:00〜</span></time></li><li><time datetime="2026-12-10T22:30:00+09:00"><span class="schedule-date">12/10(木)</span><span class="schedule-time">22:30〜</span></time></li></ul>
+    <div class="schedule-expand"></div></div>
+  <blockquote class="participant-comment">気軽に遊びにきてね〜！
+はじめまして！ゆるっと雑談しましょう！</blockquote>
+  <div class="profile-action"><button class="profile-button" type="button" disabled aria-disabled="true" aria-label="サンプル 01のプロフィール（サンプルのため未設定）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</article>
+<article class="participant-card" data-participant-id="demo02">
+  <div class="avatar-container"><span class="avatar-sample avatar-sample--moon" role="img" aria-label="掲載イメージ用のサンプルアイコン"></span></div>
+  <h3 class="participant-name">サンプル 02</h3>
+  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--male"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 15a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM13 11l7-7M15 4h5v5"/></svg><span>男性</span></span><span class="participant-tag">#猥談</span><span class="participant-tag">#S・M</span></div>
+  <div class="schedule-section"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h1M15 14h1M8 17h1"/></svg>配信予定</h4>
+    <ul class="schedule-list" id="schedule-static-1"><li><time datetime="2026-12-04T23:00:00+09:00"><span class="schedule-date">12/4(金)</span><span class="schedule-time">23:00〜</span></time></li><li><time datetime="2026-12-07T21:00:00+09:00"><span class="schedule-date">12/7(月)</span><span class="schedule-time">21:00〜</span></time></li></ul>
+    <div class="schedule-expand"></div></div>
+  <blockquote class="participant-comment">まったりお話しします！
+ぜひ遊びにきてください〜！</blockquote>
+  <div class="profile-action"><button class="profile-button" type="button" disabled aria-disabled="true" aria-label="サンプル 02のプロフィール（サンプルのため未設定）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</article>
+<article class="participant-card" data-participant-id="demo03">
+  <div class="avatar-container"><span class="avatar-sample avatar-sample--bloom" role="img" aria-label="掲載イメージ用のサンプルアイコン"></span></div>
+  <h3 class="participant-name">サンプル 03</h3>
+  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--female"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 8a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 13v8M8 17h8"/></svg><span>女性</span></span><span class="participant-tag">#ASMR・シチュボ</span><span class="participant-tag">#オナサポ</span></div>
+  <div class="schedule-section"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h1M15 14h1M8 17h1"/></svg>配信予定</h4>
+    <ul class="schedule-list" id="schedule-static-2"><li><time datetime="2026-12-05T22:00:00+09:00"><span class="schedule-date">12/5(土)</span><span class="schedule-time">22:00〜</span></time></li><li><time datetime="2026-12-06T22:00:00+09:00"><span class="schedule-date">12/6(日)</span><span class="schedule-time">22:00〜</span></time></li><li><time datetime="2026-12-09T21:00:00+09:00"><span class="schedule-date">12/9(水)</span><span class="schedule-time">21:00〜</span></time></li></ul>
+    <div class="schedule-expand"></div></div>
+  <blockquote class="participant-comment">はじめまして！
+癒しの時間をお届けします〜！
+気軽にのぞきにきてね！</blockquote>
+  <div class="profile-action"><button class="profile-button" type="button" disabled aria-disabled="true" aria-label="サンプル 03のプロフィール（サンプルのため未設定）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</article>
+<article class="participant-card" data-participant-id="demo04">
+  <div class="avatar-container"><span class="avatar-sample avatar-sample--moon" role="img" aria-label="掲載イメージ用のサンプルアイコン"></span></div>
+  <h3 class="participant-name">サンプル 04</h3>
+  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--male"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 15a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM13 11l7-7M15 4h5v5"/></svg><span>男性</span></span><span class="participant-tag">#オナニー</span><span class="participant-tag">#リアセ</span></div>
+  <div class="schedule-section"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h1M15 14h1M8 17h1"/></svg>配信予定</h4>
+    <ul class="schedule-list" id="schedule-static-3"><li><time datetime="2026-12-04T20:30:00+09:00"><span class="schedule-date">12/4(金)</span><span class="schedule-time">20:30〜</span></time></li><li><time datetime="2026-12-06T19:00:00+09:00"><span class="schedule-date">12/6(日)</span><span class="schedule-time">19:00〜</span></time></li><li><time datetime="2026-12-08T20:30:00+09:00"><span class="schedule-date">12/8(火)</span><span class="schedule-time">20:30〜</span></time></li><li><time datetime="2026-12-10T20:00:00+09:00"><span class="schedule-date">12/10(木)</span><span class="schedule-time">20:00〜</span></time></li></ul>
+    <div class="schedule-expand"></div></div>
+  <blockquote class="participant-comment">今日あったこと、好きな音楽のこと。
+のんびり一緒に話しませんか？</blockquote>
+  <div class="profile-action"><button class="profile-button" type="button" disabled aria-disabled="true" aria-label="サンプル 04のプロフィール（サンプルのため未設定）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</article>
+<article class="participant-card" data-participant-id="demo05">
+  <div class="avatar-container"><span class="avatar-sample avatar-sample--bloom" role="img" aria-label="掲載イメージ用のサンプルアイコン"></span></div>
+  <h3 class="participant-name">サンプル 05</h3>
+  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--female"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 8a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 13v8M8 17h8"/></svg><span>女性</span></span><span class="participant-tag">#朗読</span><span class="participant-tag">#雑談</span></div>
+  <div class="schedule-section"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h1M15 14h1M8 17h1"/></svg>配信予定</h4>
+    <ul class="schedule-list" id="schedule-static-4"><li><time datetime="2026-12-05T23:30:00+09:00"><span class="schedule-date">12/5(土)</span><span class="schedule-time">23:30〜</span></time></li><li><time datetime="2026-12-07T23:00:00+09:00"><span class="schedule-date">12/7(月)</span><span class="schedule-time">23:00〜</span></time></li></ul>
+    <div class="schedule-expand"></div></div>
+  <blockquote class="participant-comment">おやすみ前のひとときに。
+短いお話と、ゆったりした雑談をお届けします。</blockquote>
+  <div class="profile-action"><button class="profile-button" type="button" disabled aria-disabled="true" aria-label="サンプル 05のプロフィール（サンプルのため未設定）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</article>
+<article class="participant-card" data-participant-id="demo06">
+  <div class="avatar-container"><span class="avatar-sample avatar-sample--sun" role="img" aria-label="掲載イメージ用のサンプルアイコン"></span></div>
+  <h3 class="participant-name">サンプル 06</h3>
+  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--neutral"><span>未回答</span></span><span class="participant-tag">#歌</span><span class="participant-tag">#ゲーム</span></div>
+  <div class="schedule-section"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h1M15 14h1M8 17h1"/></svg>配信予定</h4>
+    <ul class="schedule-list" id="schedule-static-5"><li><time datetime="2026-12-06T21:30:00+09:00"><span class="schedule-date">12/6(日)</span><span class="schedule-time">21:30〜</span></time></li><li><time datetime="2026-12-08T21:00:00+09:00"><span class="schedule-date">12/8(火)</span><span class="schedule-time">21:00〜</span></time></li><li><time datetime="2026-12-10T22:00:00+09:00"><span class="schedule-date">12/10(木)</span><span class="schedule-time">22:00〜</span></time></li></ul>
+    <div class="schedule-expand"></div></div>
+  <blockquote class="participant-comment">初めての方も、いつもの方も大歓迎！
+好きな声と出会うきっかけになりますように。</blockquote>
+  <div class="profile-action"><button class="profile-button" type="button" disabled aria-disabled="true" aria-label="サンプル 06のプロフィール（サンプルのため未設定）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</article>
+<!-- STATIC_PARTICIPANTS_END --></section>
+    <div id="empty-state" class="empty-state" hidden>
+      <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="m36 36 13 13M18 26h12"/></svg>
+      <h2>条件に合う配信者が見つかりませんでした</h2>
+      <p>ジャンルや配信日を変えて、もう一度探してみてね。</p>
+      <button type="button" id="empty-reset" class="soft-button">すべての参加配信者を見る</button>
+    </div>
+  </main>
+  <footer class="site-footer wrap">
+    <span class="footer-flower" aria-hidden="true">✳</span>
+    <a id="footer-event-link" href="https://otobanana.com/" rel="noopener">OTOBANANAへ<span aria-hidden="true"> ↗</span></a>
+    <small>OTOBANANA</small>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <template id="card-template">
+    <article class="participant-card">
+      <div class="avatar-container"></div>
+      <h3 class="participant-name"></h3>
+      <div class="participant-tags"></div>
+      <div class="schedule-section">
+        <h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h1M15 14h1M8 17h1"/></svg>配信予定</h4>
+        <ul class="schedule-list"></ul>
+        <div class="schedule-expand"></div>
+      </div>
+      <blockquote class="participant-comment"></blockquote>
+      <div class="profile-action"></div>
+    </article>
+  </template>
+</body>
 </html>
