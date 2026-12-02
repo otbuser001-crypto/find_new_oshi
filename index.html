@@ -15,6 +15,57 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Recruitment notice: app.js hides #sample-note when mode is live. */
+    #sample-note.demo-recruitment {
+      box-sizing: border-box;
+      width: 100%;
+      margin: 0 auto 22px;
+      padding: 21px 16px 23px;
+      border: 1px solid #f1d5a2;
+      border-radius: 20px;
+      background: #fff6df;
+      color: #553121;
+      text-align: center;
+      line-height: 1.65;
+    }
+    #sample-note.demo-recruitment[hidden] { display: none !important; }
+    .demo-recruitment .recruitment-heading {
+      margin: 0 0 8px;
+      font-size: clamp(18px, 4vw, 22px);
+      font-weight: 900;
+      line-height: 1.5;
+    }
+    .demo-recruitment .recruitment-copy {
+      margin: 0 0 15px;
+      font-size: clamp(13px, 3.4vw, 15px);
+      font-weight: 700;
+    }
+    .demo-recruitment .recruitment-link {
+      box-sizing: border-box;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      max-width: 100%;
+      padding: 10px 25px;
+      border-radius: 999px;
+      background: #c94c45;
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 900;
+      box-shadow: 0 3px 0 #a73531;
+      transition: background .15s ease;
+    }
+    .demo-recruitment .recruitment-link:hover { background: #b73d38; }
+    .demo-recruitment .recruitment-link:focus-visible { outline: 3px solid #553121; outline-offset: 4px; }
+    .demo-recruitment .recruitment-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+    @media (max-width: 600px) {
+      #sample-note.demo-recruitment { margin-bottom: 16px; padding: 17px 13px 20px; border-radius: 16px; }
+    }
+  </style>
   <script src="config.js?v=20261202" defer></script>
   <script src="participants.js?v=20261202" defer></script>
   <script src="app.js" defer></script>
@@ -36,6 +87,12 @@
     </div>
   </header>
   <main class="wrap" id="main">
+    <section class="sample-note demo-recruitment" id="sample-note" aria-labelledby="recruitment-heading">
+      <h2 class="recruitment-heading" id="recruitment-heading">現在、参加配信者を募集中！</h2>
+      <p class="recruitment-copy">このページは掲載サンプルです。<br>
+        掲載を希望する方は、イベントにエントリーのうえ、紹介フォームにご回答ください。</p>
+      <a class="recruitment-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfye3rtUISThgEjnLJZxZgx895-JNPxMRBTh8ihzet_HrapUw/viewform?usp=header" target="_blank" rel="noopener noreferrer">紹介フォームに回答する<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M19 13v6H5V5h6"/></svg></a>
+    </section>
     <section class="discovery" aria-labelledby="discovery-title">
       <div class="discovery-top">
         <h2 id="discovery-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/></svg>気になる配信者を探す</h2>
@@ -84,7 +141,6 @@
       </div>
       <div class="result-actions"><button id="reset-filters" class="reset-button" type="button" hidden>絞り込みを解除</button><span class="shuffle-note" id="shuffle-note" hidden>表示順はランダムです</span></div>
     </div>
-    <p class="sample-note" id="sample-note">参加者・配信予定は掲載イメージ用のサンプルです。</p>
     <section id="participants" class="participant-grid" aria-label="参加配信者一覧" tabindex="-1"><!-- STATIC_PARTICIPANTS_START -->
 <article class="participant-card" data-participant-id="demo01">
   <div class="avatar-container"><span class="avatar-sample avatar-sample--sun" role="img" aria-label="掲載イメージ用のサンプルアイコン"></span></div>
