@@ -54,20 +54,48 @@
     } catch { return null; }
   };
   const pad = value => ("0" + value).slice(-2);
-  function describeDate(iso) {
-    const date = new Date(iso);
-    if (!Number.isFinite(date.getTime())) return null;
-    const japan = new Date(date.getTime() + 9 * 60 * 60 * 1000);
-    const year = japan.getUTCFullYear(), month = japan.getUTCMonth() + 1, day = japan.getUTCDate();
-    const weekday = ["日", "月", "火", "水", "木", "金", "土"][japan.getUTCDay()];
+  const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+  const TIME_RE = /^(\d{1,2}):(\d{2})$/;
+  // Schedule = { date: "YYYY-MM-DD", start?: "HH:MM", end?: "HH:MM" }.
+  // Times are kept as the streamer wrote them ("25:00" stays on that date), so no timezone math.
+  // A legacy ISO string ("2026-12-11T21:00:00+09:00") is still accepted.
+  function toSchedule(value) {
+    if (typeof value === "string") {
+      const date = new Date(value);
+      if (!Number.isFinite(date.getTime())) return null;
+      const japan = new Date(date.getTime() + 9 * 60 * 60 * 1000);
+      value = {
+        date: `${japan.getUTCFullYear()}-${pad(japan.getUTCMonth() + 1)}-${pad(japan.getUTCDate())}`,
+        start: `${pad(japan.getUTCHours())}:${pad(japan.getUTCMinutes())}`
+      };
+    }
+    if (!value || typeof value !== "object") return null;
+    const dateMatch = DATE_RE.exec(String(value.date || ""));
+    if (!dateMatch) return null;
+    const time = text => {
+      const match = TIME_RE.exec(String(text || ""));
+      return match ? { label: `${pad(match[1])}:${match[2]}`, minutes: Number(match[1]) * 60 + Number(match[2]) } : null;
+    };
+    const start = time(value.start), end = start ? time(value.end) : null;
+    const [, year, month, day] = dateMatch.map(Number);
+    const weekday = ["日", "月", "火", "水", "木", "金", "土"][new Date(Date.UTC(year, month - 1, day)).getUTCDay()];
     return {
-      iso, timestamp: date.getTime(),
-      key: `${year}-${pad(month)}-${pad(day)}`,
+      iso: dateMatch[0],
+      // Sort key = day, then minutes as written (up to 47:59); untimed entries go last within their own day.
+      timestamp: Date.UTC(year, month - 1, day) / 86400000 * 10000 + (start ? start.minutes : 9999),
+      key: dateMatch[0],
       short: `${month}/${day}（${weekday}）`,
       compact: `${month}/${day}(${weekday})`,
-      time: `${pad(japan.getUTCHours())}:${pad(japan.getUTCMinutes())}〜`
+      time: start ? `${start.label}〜${end ? end.label : ""}` : "時間未定"
     };
   }
+  const graphemes = text => {
+    if (typeof Intl !== "undefined" && Intl.Segmenter) {
+      return [...new Intl.Segmenter("ja", { granularity: "grapheme" }).segment(text)].map(part => part.segment);
+    }
+    return [...text];
+  };
+  const COMMENT_LIMIT = Number(config.commentPreviewLength) > 0 ? Number(config.commentPreviewLength) : 30;
   function shuffled(items) {
     const result = [...items];
     for (let index = result.length - 1; index > 0; index--) {
@@ -83,7 +111,9 @@
     name: String(item.name || "参加配信者"),
     gender: String(item.gender || "未回答"),
     genres: [...new Set((Array.isArray(item.genres) ? item.genres : []).filter(Boolean).map(value => String(value).trim()).filter(Boolean))],
-    dates: [...new Set(Array.isArray(item.schedules) ? item.schedules : [])].map(describeDate).filter(Boolean).sort((a, b) => a.timestamp - b.timestamp)
+    dates: (Array.isArray(item.schedules) ? item.schedules : []).map(toSchedule).filter(Boolean)
+      .filter((date, index, all) => all.findIndex(other => other.key === date.key && other.time === date.time) === index)
+      .sort((a, b) => a.timestamp - b.timestamp)
   }));
   const ordered = config.shuffleOnVisit !== false ? shuffled(participants) : participants;
   const state = { gender: "all", genre: "all", date: "all", query: "" };
@@ -146,7 +176,13 @@
       list.append(row);
       return { row, date, scheduleIndex };
     });
-    if (!rows.length) list.append(make("li", "", "配信予定は準備中です"));
+    if (participant.scheduleNote) {
+      // The note counts as one more row, so every card shows at most 3 rows before "もっと見る".
+      const row = make("li", "schedule-note", participant.scheduleNote);
+      row.hidden = rows.length >= 3;
+      list.append(row);
+      rows.push({ row, date: null, scheduleIndex: rows.length });
+    } else if (!rows.length) list.append(make("li", "", "配信予定は準備中です"));
     let expanded = false;
     let selectedDate = "all";
     let more;
@@ -154,11 +190,11 @@
     function updateScheduleVisibility() {
       let hiddenCount = 0;
       rows.forEach(({ row, date, scheduleIndex }) => {
-        row.hidden = !expanded && scheduleIndex >= 3 && date.key !== selectedDate;
+        row.hidden = !expanded && scheduleIndex >= 3 && !(date && date.key === selectedDate);
         if (row.hidden) hiddenCount++;
       });
       if (more) {
-        const collapsibleCount = rows.filter(({ date, scheduleIndex }) => scheduleIndex >= 3 && date.key !== selectedDate).length;
+        const collapsibleCount = rows.filter(({ date, scheduleIndex }) => scheduleIndex >= 3 && !(date && date.key === selectedDate)).length;
         more.hidden = collapsibleCount === 0;
         more.setAttribute("aria-expanded", String(expanded));
         moreLabel.textContent = expanded ? "閉じる" : `もっと見る（残り${hiddenCount}件）`;
@@ -176,8 +212,29 @@
       card.querySelector(".schedule-expand").append(more);
     }
     const comment = card.querySelector(".participant-comment");
-    comment.textContent = String(participant.comment || "");
-    comment.hidden = !participant.comment;
+    const commentText = String(participant.comment || "").trim();
+    const characters = graphemes(commentText.replace(/\s+/g, " "));
+    if (characters.length > COMMENT_LIMIT) {
+      // Long comments are folded to keep the cards the same height; the toggle shows the full text.
+      const body = make("span", "comment-text", characters.slice(0, COMMENT_LIMIT).join("") + "…");
+      const toggle = make("button", "comment-toggle", "続きを読む");
+      toggle.type = "button";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.addEventListener("click", () => {
+        const open = toggle.getAttribute("aria-expanded") !== "true";
+        body.textContent = open ? commentText : characters.slice(0, COMMENT_LIMIT).join("") + "…";
+        toggle.textContent = open ? "閉じる" : "続きを読む";
+        toggle.setAttribute("aria-expanded", String(open));
+        comment.classList.toggle("is-expanded", open);
+      });
+      comment.classList.add("is-collapsible");
+      comment.append(body, toggle);
+    } else {
+      comment.textContent = commentText;
+    }
+    // An empty comment keeps its (invisible) box so every card has the same layout.
+    comment.classList.toggle("is-empty", !commentText);
+    if (!commentText) comment.setAttribute("aria-hidden", "true");
     const profileUrl = safeProfile(participant.profileUrl);
     const link = make(profileUrl ? "a" : "button", "profile-button");
     link.append(make("span", "", "プロフィールを見る"), icon("right"));
@@ -193,7 +250,7 @@
       participant, card,
       highlightDate(key) {
         selectedDate = key;
-        rows.forEach(({ row, date }) => row.classList.toggle("is-matching", key === date.key));
+        rows.forEach(({ row, date }) => row.classList.toggle("is-matching", Boolean(date) && key === date.key));
         updateScheduleVisibility();
       }
     };
@@ -204,8 +261,12 @@
   });
   byId("participants").textContent = "";
   byId("participants").append(fragment);
+  // Date chips: only the days in config.filterDates (the event days); cards still list every date.
+  const filterDates = Array.isArray(config.filterDates) ? new Set(config.filterDates.map(String)) : null;
   const dates = new Map();
-  participants.forEach(participant => participant.dates.forEach(date => dates.set(date.key, date.short)));
+  participants.forEach(participant => participant.dates
+    .filter(date => !filterDates || filterDates.has(date.key))
+    .forEach(date => dates.set(date.key, date.short)));
   const genders = ["女性", "男性", "その他", "未回答"].filter(gender => participants.some(participant => participant.gender === gender));
   const defaultGenres = ["雑談", "猥談", "オナニー", "ASMR・シチュボ", "オナサポ", "S・M", "リアセ", "その他"];
   const configuredGenres = Array.isArray(config.genreOrder) ? config.genreOrder : defaultGenres;
@@ -233,10 +294,48 @@
   adaptFilters();
   if (smallScreen.addEventListener) smallScreen.addEventListener("change", adaptFilters);
   else if (smallScreen.addListener) smallScreen.addListener(adaptFilters);
+  // Cards side by side look the same: the grid stretches every card in a row to the row's height (CSS),
+  // and here each row's comment boxes get the height of that row's tallest folded comment, so the
+  // comment box and the profile button line up. Rows are not forced to one global height (too much blank space).
+  function equalizeCards() {
+    const grid = byId("participants");
+    if (grid.hidden) return;
+    const cards = nodes.map(node => node.card).filter(card => !card.hidden);
+    const isOpen = card => Boolean(card.querySelector('[aria-expanded="true"]'));
+    const commentOf = card => card.querySelector(".participant-comment");
+    grid.style.alignItems = "start";
+    cards.forEach(card => { commentOf(card).style.minHeight = ""; });
+    const rows = new Map();
+    cards.forEach(card => {
+      const top = card.offsetTop;
+      if (!rows.has(top)) rows.set(top, []);
+      rows.get(top).push(card);
+    });
+    rows.forEach(row => {
+      if (row.length < 2) return;
+      const closed = row.filter(card => !isOpen(card));
+      const height = Math.max(0, ...closed.map(card => commentOf(card).offsetHeight));
+      row.forEach(card => { commentOf(card).style.minHeight = `${height}px`; });
+    });
+    grid.style.alignItems = "";
+  }
+  let equalizeFrame;
+  const scheduleEqualize = () => {
+    cancelAnimationFrame(equalizeFrame);
+    equalizeFrame = requestAnimationFrame(equalizeCards);
+  };
+  let lastWidth = window.innerWidth;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === lastWidth) return; // ignore mobile address-bar height changes
+    lastWidth = window.innerWidth;
+    scheduleEqualize();
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleEqualize);
   function setColumns(value) {
     const columns = String(value) === "1" ? "1" : "2";
     document.body.setAttribute("data-mobile-columns", columns);
     document.querySelectorAll(".view-button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.columns === columns)));
+    scheduleEqualize();
   }
   document.querySelectorAll(".view-button").forEach(button => button.addEventListener("click", () => setColumns(button.dataset.columns)));
   setColumns(config.mobileColumns || 2);
@@ -259,6 +358,7 @@
     byId("result-count").append(make("strong", "", count), document.createTextNode(`人 / 全${participants.length}人`));
     byId("empty-state").hidden = count !== 0;
     byId("participants").hidden = count === 0;
+    scheduleEqualize(); // filtering changes which cards share a row
     byId("reset-filters").hidden = state.gender === "all" && state.genre === "all" && state.date === "all" && !state.query;
     const activeCount = [state.gender, state.genre, state.date].filter(value => value !== "all").length;
     byId("active-filter-count").hidden = activeCount === 0;
@@ -284,6 +384,7 @@
   document.querySelectorAll("[data-requires-script]").forEach(control => { control.disabled = false; });
   byId("interaction-notice").hidden = true;
   document.body.classList.add("is-ready");
+  equalizeCards();
   } catch (error) {
     console.error("Participant page could not enable interactions:", error);
     document.querySelectorAll("[data-requires-script]").forEach(control => { control.disabled = true; });
