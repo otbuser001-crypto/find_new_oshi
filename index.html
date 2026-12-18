@@ -9,6 +9,16 @@
   <meta property="og:title" content="見つけよう、次の推し｜参加配信者紹介">
   <meta property="og:description" content="参加配信者のジャンル・配信予定・メッセージをご紹介。">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://find-new-oshi.otobanana.com/">
+  <meta property="og:site_name" content="OTOBANANA">
+  <meta property="og:image" content="https://find-new-oshi.otobanana.com/assets/ogp.png?v=20261218">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="見つけよう、次の推し　参加配信者 公開中">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="見つけよう、次の推し｜参加配信者紹介">
+  <meta name="twitter:description" content="参加配信者のジャンル・配信予定・メッセージをご紹介。">
+  <meta name="twitter:image" content="https://find-new-oshi.otobanana.com/assets/ogp.png?v=20261218">
   <title>見つけよう、次の推し｜参加配信者紹介</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -93,9 +103,9 @@
     .participant-card .participant-comment + .profile-action { margin-top: 0; }
     .participant-comment.is-empty { visibility: hidden; }
   </style>
-  <script src="config.js?v=20261214" defer></script>
-  <script src="participants.js?v=20261214" defer></script>
-  <script src="app.js?v=20261214" defer></script>
+  <script src="config.js?v=20261218" defer></script>
+  <script src="participants.js?v=20261218" defer></script>
+  <script src="app.js?v=20261218" defer></script>
 </head>
 <body data-mobile-columns="2">
   <a class="skip-link" href="#participants">参加配信者へスキップ</a>
@@ -104,8 +114,8 @@
   </div>
   <header class="page-header wrap">
     <div class="utility-row">
-      <a id="event-link" class="back-link" href="https://otobanana.com/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg><span>OTOBANANAへ</span></a>
-      <span class="demo-label" id="demo-label"><span class="demo-dot"></span>掲載サンプル</span>
+      <a id="event-link" class="back-link" href="https://otobanana.com/events/d4e114b5-5ac1-4ac2-b984-abc26f09ed2c" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg><span>イベント詳細に戻る</span></a>
+      <span class="demo-label" id="demo-label" hidden><span class="demo-dot"></span>掲載サンプル</span>
     </div>
     <div class="hero">
       <div class="confetti" aria-hidden="true"><i class="shape diamond coral a"></i><i class="shape triangle blue b"></i><i class="shape star yellow c"></i><i class="shape dot coral d"></i><i class="shape triangle aqua e"></i><i class="shape star coral f"></i><i class="shape dot yellow g"></i><i class="shape diamond yellow h"></i></div>
@@ -114,10 +124,9 @@
     </div>
   </header>
   <main class="wrap" id="main">
-    <section class="sample-note demo-recruitment" id="sample-note" aria-labelledby="recruitment-heading">
-      <h2 class="recruitment-heading" id="recruitment-heading">第2弾の参加配信者を募集中！</h2>
+    <section class="sample-note demo-recruitment" id="sample-note" aria-labelledby="recruitment-heading" hidden>
+      <h2 class="recruitment-heading" id="recruitment-heading">現在、参加配信者を募集中！</h2>
       <p class="recruitment-copy">このページは掲載サンプルです。<br>
-開催期間：12/18（金）21:00〜12/21（月）0:00<br>
         掲載を希望する方は、イベントにエントリーのうえ、紹介フォームにご回答ください。</p>
       <a class="recruitment-link" href="https://docs.google.com/forms/d/e/1FAIpQLScUI_x4w2C-6Q50yftlh9Uij00Hhc9cBAbzj0OxB-BFwSFFgA/viewform" target="_blank" rel="noopener noreferrer">紹介フォームに回答する<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M19 13v6H5V5h6"/></svg></a>
     </section>
@@ -133,7 +142,6 @@
 <button class="filter-chip" type="button" data-filter-value="all" aria-pressed="true" disabled>すべて</button>
 <button class="filter-chip" type="button" data-filter-value="女性" aria-pressed="false" disabled>女性</button>
 <button class="filter-chip" type="button" data-filter-value="男性" aria-pressed="false" disabled>男性</button>
-<button class="filter-chip" type="button" data-filter-value="未回答" aria-pressed="false" disabled>未回答</button>
 <!-- STATIC_GENDER_END --></div></div>
           <div class="filter-line"><span class="filter-label" id="genre-label">ジャンル</span><div class="chip-list" id="genre-filters" role="group" aria-labelledby="genre-label"><!-- STATIC_GENRE_START -->
 <button class="filter-chip" type="button" data-filter-value="all" aria-pressed="true" disabled>すべて</button>
@@ -142,7 +150,6 @@
 <button class="filter-chip" type="button" data-filter-value="おな枠" aria-pressed="false" disabled>#おな枠</button>
 <button class="filter-chip" type="button" data-filter-value="作業・勉強" aria-pressed="false" disabled>#作業・勉強</button>
 <button class="filter-chip" type="button" data-filter-value="寝落ち・おやすみ" aria-pressed="false" disabled>#寝落ち・おやすみ</button>
-<button class="filter-chip" type="button" data-filter-value="ゲーム" aria-pressed="false" disabled>#ゲーム</button>
 <button class="filter-chip" type="button" data-filter-value="ASMR・シチュ" aria-pressed="false" disabled>#ASMR・シチュ</button>
 <button class="filter-chip" type="button" data-filter-value="相談" aria-pressed="false" disabled>#相談</button>
 <button class="filter-chip" type="button" data-filter-value="その他" aria-pressed="false" disabled>#その他</button>
@@ -160,7 +167,7 @@
     <div class="results-toolbar">
       <div class="result-summary">
         <p id="result-count" class="result-count" aria-live="polite" aria-atomic="true"><!-- STATIC_COUNT_START -->
-<strong>6</strong>人 / 全6人
+<strong>12</strong>人 / 全12人
 <!-- STATIC_COUNT_END --></p>
         <div class="mobile-view-controls" role="group" aria-label="スマホの列数">
           <button class="view-button" type="button" data-columns="1" aria-pressed="false" disabled data-requires-script>1列</button>
@@ -170,72 +177,126 @@
       <div class="result-actions"><button id="reset-filters" class="reset-button" type="button" hidden>絞り込みを解除</button><span class="shuffle-note" id="shuffle-note" hidden>表示順はランダムです</span></div>
     </div>
     <section id="participants" class="participant-grid" aria-label="参加配信者一覧" tabindex="-1"><!-- STATIC_PARTICIPANTS_START -->
-<article class="participant-card" data-participant-id="demo01">
-  <div class="avatar-container"><span class="avatar-sample avatar-sample--sun" role="img" aria-label="掲載イメージ用のサンプルアイコン"></span></div>
-  <h3 class="participant-name">サンプル 01</h3>
-  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--female"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 8a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 13v8M8 17h8"/></svg><span>女性</span></span><span class="participant-tag">#雑談</span><span class="participant-tag">#ASMR・シチュ</span></div>
+<article class="participant-card" data-participant-id="gorigori1234">
+  <div class="avatar-container"><img class="avatar-image" src="https://media.otobanana.com/public/assets/4d848e9c-4cf9-549a-bc23-f33917e0786d/v1/md.webp" alt="ごりぴー🦍のアイコン" width="168" height="168" loading="eager" decoding="async"></div>
+  <h3 class="participant-name">ごりぴー🦍</h3>
+  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--male"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 15a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM13 11l7-7M15 4h5v5"/></svg><span>男性</span></span><span class="participant-tag">#雑談</span><span class="participant-tag">#猥談</span></div>
   <div class="schedule-section"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h1M15 14h1M8 17h1"/></svg>配信予定</h4>
-    <ul class="schedule-list" id="schedule-static-0"><li><time datetime="2026-12-18T21:00:00+09:00"><span class="schedule-date">12/18(金)</span><span class="schedule-time">21:00〜</span></time></li><li><time datetime="2026-12-19T20:00:00+09:00"><span class="schedule-date">12/19(土)</span><span class="schedule-time">20:00〜</span></time></li><li><time datetime="2026-12-19T22:00:00+09:00"><span class="schedule-date">12/19(土)</span><span class="schedule-time">22:00〜</span></time></li><li><time datetime="2026-12-20T21:00:00+09:00"><span class="schedule-date">12/20(日)</span><span class="schedule-time">21:00〜</span></time></li><li><time datetime="2026-12-20T22:30:00+09:00"><span class="schedule-date">12/20(日)</span><span class="schedule-time">22:30〜</span></time></li></ul>
+    <ul class="schedule-list" id="schedule-static-0"><li><time datetime="2026-12-18"><span class="schedule-date">12/18(金)</span><span class="schedule-time">時間未定</span></time></li></ul>
     <div class="schedule-expand"></div></div>
-  <blockquote class="participant-comment">気軽に遊びにきてね〜！
-はじめまして！ゆるっと雑談しましょう！</blockquote>
-  <div class="profile-action"><button class="profile-button" type="button" disabled aria-disabled="true" aria-label="サンプル 01のプロフィール（サンプルのため未設定）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  <div class="profile-action"><a class="profile-button" href="https://otobanana.com/users/a2f89b8f-206a-4268-9e44-17913620321a" target="_blank" rel="noopener noreferrer" aria-label="ごりぴー🦍のプロフィールを見る（新しいタブ）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></div>
 </article>
-<article class="participant-card" data-participant-id="demo02">
-  <div class="avatar-container"><span class="avatar-sample avatar-sample--moon" role="img" aria-label="掲載イメージ用のサンプルアイコン"></span></div>
-  <h3 class="participant-name">サンプル 02</h3>
-  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--male"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 15a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM13 11l7-7M15 4h5v5"/></svg><span>男性</span></span><span class="participant-tag">#猥談</span><span class="participant-tag">#おな枠</span></div>
+<article class="participant-card" data-participant-id="yn_yn">
+  <div class="avatar-container"><img class="avatar-image" src="https://media.otobanana.com/public/assets/4a561530-77ce-4e05-b4dc-4763888d1547/v1/md.webp" alt="優奈 ʚ🎀ɞ 甘々Sのアイコン" width="168" height="168" loading="eager" decoding="async"></div>
+  <h3 class="participant-name">優奈 ʚ🎀ɞ 甘々S</h3>
+  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--female"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 8a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 13v8M8 17h8"/></svg><span>女性</span></span><span class="participant-tag">#猥談</span><span class="participant-tag">#寝落ち・おやすみ</span><span class="participant-tag">#ASMR・シチュ</span><span class="participant-tag">#M男子向けオナサポ</span></div>
   <div class="schedule-section"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h1M15 14h1M8 17h1"/></svg>配信予定</h4>
-    <ul class="schedule-list" id="schedule-static-1"><li><time datetime="2026-12-18T21:00:00+09:00"><span class="schedule-date">12/18(金)</span><span class="schedule-time">21:00〜</span></time></li><li><time datetime="2026-12-20T23:00:00+09:00"><span class="schedule-date">12/20(日)</span><span class="schedule-time">23:00〜</span></time></li></ul>
+    <ul class="schedule-list" id="schedule-static-1"><li class="schedule-note">毎日配信中♡</li></ul>
     <div class="schedule-expand"></div></div>
-  <blockquote class="participant-comment">まったりお話しします！
-ぜひ遊びにきてください〜！</blockquote>
-  <div class="profile-action"><button class="profile-button" type="button" disabled aria-disabled="true" aria-label="サンプル 02のプロフィール（サンプルのため未設定）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  <blockquote class="participant-comment">🎀合言葉「リボン」と①～③の数字を選んでね♡待ってるよ！</blockquote>
+  <div class="profile-action"><a class="profile-button" href="https://otobanana.com/users/c82eb4c3-4205-4d33-bdb1-cf5cb56eb86c" target="_blank" rel="noopener noreferrer" aria-label="優奈 ʚ🎀ɞ 甘々Sのプロフィールを見る（新しいタブ）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></div>
 </article>
-<article class="participant-card" data-participant-id="demo03">
-  <div class="avatar-container"><span class="avatar-sample avatar-sample--bloom" role="img" aria-label="掲載イメージ用のサンプルアイコン"></span></div>
-  <h3 class="participant-name">サンプル 03</h3>
-  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--female"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 8a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 13v8M8 17h8"/></svg><span>女性</span></span><span class="participant-tag">#ASMR・シチュ</span><span class="participant-tag">#寝落ち・おやすみ</span></div>
+<article class="participant-card" data-participant-id="kaito_akane">
+  <div class="avatar-container"><img class="avatar-image" src="https://media.otobanana.com/public/assets/c2e8d83f-5e6c-579c-b59c-158aaf314709/v1/md.webp" alt="カイトのアイコン" width="168" height="168" loading="eager" decoding="async"></div>
+  <h3 class="participant-name">カイト</h3>
+  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--male"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 15a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM13 11l7-7M15 4h5v5"/></svg><span>男性</span></span><span class="participant-tag">#雑談</span><span class="participant-tag">#猥談</span></div>
   <div class="schedule-section"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h1M15 14h1M8 17h1"/></svg>配信予定</h4>
-    <ul class="schedule-list" id="schedule-static-2"><li><time datetime="2026-12-18T22:00:00+09:00"><span class="schedule-date">12/18(金)</span><span class="schedule-time">22:00〜</span></time></li><li><time datetime="2026-12-19T22:00:00+09:00"><span class="schedule-date">12/19(土)</span><span class="schedule-time">22:00〜</span></time></li><li><time datetime="2026-12-20T21:00:00+09:00"><span class="schedule-date">12/20(日)</span><span class="schedule-time">21:00〜</span></time></li></ul>
+    <ul class="schedule-list" id="schedule-static-2"><li><time datetime="2026-12-18"><span class="schedule-date">12/18(金)</span><span class="schedule-time">22:00〜23:00</span></time></li><li><time datetime="2026-12-19"><span class="schedule-date">12/19(土)</span><span class="schedule-time">22:00〜23:00</span></time></li><li><time datetime="2026-12-20"><span class="schedule-date">12/20(日)</span><span class="schedule-time">22:00〜23:00</span></time></li><li><time datetime="2026-12-21"><span class="schedule-date">12/21(月)</span><span class="schedule-time">22:00〜23:00</span></time></li></ul>
     <div class="schedule-expand"></div></div>
-  <blockquote class="participant-comment">はじめまして！
-癒しの時間をお届けします〜！
-気軽にのぞきにきてね！</blockquote>
-  <div class="profile-action"><button class="profile-button" type="button" disabled aria-disabled="true" aria-label="サンプル 03のプロフィール（サンプルのため未設定）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  <blockquote class="participant-comment">好きな声か聴きに来てね。一緒に楽しく性癖とか話そ。</blockquote>
+  <div class="profile-action"><a class="profile-button" href="https://otobanana.com/users/afd2b3e1-c6fe-43e6-b740-abe78398e656" target="_blank" rel="noopener noreferrer" aria-label="カイトのプロフィールを見る（新しいタブ）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></div>
 </article>
-<article class="participant-card" data-participant-id="demo04">
-  <div class="avatar-container"><span class="avatar-sample avatar-sample--moon" role="img" aria-label="掲載イメージ用のサンプルアイコン"></span></div>
-  <h3 class="participant-name">サンプル 04</h3>
-  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--male"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 15a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM13 11l7-7M15 4h5v5"/></svg><span>男性</span></span><span class="participant-tag">#作業・勉強</span><span class="participant-tag">#相談</span></div>
+<article class="participant-card" data-participant-id="remuremu_world">
+  <div class="avatar-container"><img class="avatar-image" src="https://media.otobanana.com/public/assets/7be10054-3d44-5d23-9608-cd447feb7b81/v1/md.webp" alt="Remuのアイコン" width="168" height="168" loading="lazy" decoding="async"></div>
+  <h3 class="participant-name">Remu</h3>
+  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--male"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 15a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM13 11l7-7M15 4h5v5"/></svg><span>男性</span></span><span class="participant-tag">#雑談</span><span class="participant-tag">#猥談</span></div>
   <div class="schedule-section"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h1M15 14h1M8 17h1"/></svg>配信予定</h4>
-    <ul class="schedule-list" id="schedule-static-3"><li><time datetime="2026-12-18T21:30:00+09:00"><span class="schedule-date">12/18(金)</span><span class="schedule-time">21:30〜</span></time></li><li><time datetime="2026-12-19T19:00:00+09:00"><span class="schedule-date">12/19(土)</span><span class="schedule-time">19:00〜</span></time></li><li><time datetime="2026-12-19T20:30:00+09:00"><span class="schedule-date">12/19(土)</span><span class="schedule-time">20:30〜</span></time></li><li><time datetime="2026-12-20T20:00:00+09:00"><span class="schedule-date">12/20(日)</span><span class="schedule-time">20:00〜</span></time></li></ul>
+    <ul class="schedule-list" id="schedule-static-3"><li><time datetime="2026-12-20"><span class="schedule-date">12/20(日)</span><span class="schedule-time">時間未定</span></time></li></ul>
     <div class="schedule-expand"></div></div>
-  <blockquote class="participant-comment">今日あったこと、好きな音楽のこと。
-のんびり一緒に話しませんか？</blockquote>
-  <div class="profile-action"><button class="profile-button" type="button" disabled aria-disabled="true" aria-label="サンプル 04のプロフィール（サンプルのため未設定）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  <blockquote class="participant-comment">いつもありがとうっ
+これからも仲良くしてねっ
+強く優しく✩.*˚</blockquote>
+  <div class="profile-action"><a class="profile-button" href="https://otobanana.com/users/a2cb6428-7766-4c47-9620-71da8973de91" target="_blank" rel="noopener noreferrer" aria-label="Remuのプロフィールを見る（新しいタブ）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></div>
 </article>
-<article class="participant-card" data-participant-id="demo05">
-  <div class="avatar-container"><span class="avatar-sample avatar-sample--bloom" role="img" aria-label="掲載イメージ用のサンプルアイコン"></span></div>
-  <h3 class="participant-name">サンプル 05</h3>
-  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--female"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 8a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 13v8M8 17h8"/></svg><span>女性</span></span><span class="participant-tag">#寝落ち・おやすみ</span><span class="participant-tag">#雑談</span></div>
+<article class="participant-card" data-participant-id="ayapon">
+  <div class="avatar-container"><img class="avatar-image" src="https://media.otobanana.com/public/assets/0823c26a-aa84-4dca-9017-de6ce6120175/v1/md.webp" alt="あやのアイコン" width="168" height="168" loading="lazy" decoding="async"></div>
+  <h3 class="participant-name">あや</h3>
+  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--female"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 8a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 13v8M8 17h8"/></svg><span>女性</span></span><span class="participant-tag">#雑談</span><span class="participant-tag">#猥談</span></div>
   <div class="schedule-section"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h1M15 14h1M8 17h1"/></svg>配信予定</h4>
-    <ul class="schedule-list" id="schedule-static-4"><li><time datetime="2026-12-18T23:00:00+09:00"><span class="schedule-date">12/18(金)</span><span class="schedule-time">23:00〜</span></time></li><li><time datetime="2026-12-19T23:30:00+09:00"><span class="schedule-date">12/19(土)</span><span class="schedule-time">23:30〜</span></time></li></ul>
+    <ul class="schedule-list" id="schedule-static-4"><li><time datetime="2026-12-18"><span class="schedule-date">12/18(金)</span><span class="schedule-time">21:00〜22:00</span></time></li><li><time datetime="2026-12-19"><span class="schedule-date">12/19(土)</span><span class="schedule-time">15:00〜22:00</span></time></li></ul>
     <div class="schedule-expand"></div></div>
-  <blockquote class="participant-comment">おやすみ前のひとときに。
-短いお話と、ゆったりした雑談をお届けします。</blockquote>
-  <div class="profile-action"><button class="profile-button" type="button" disabled aria-disabled="true" aria-label="サンプル 05のプロフィール（サンプルのため未設定）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  <blockquote class="participant-comment">ゆるゆる頑張ります。</blockquote>
+  <div class="profile-action"><a class="profile-button" href="https://otobanana.com/users/eca6df62-5c01-4ae2-b29c-0ab2b7f274db" target="_blank" rel="noopener noreferrer" aria-label="あやのプロフィールを見る（新しいタブ）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></div>
 </article>
-<article class="participant-card" data-participant-id="demo06">
-  <div class="avatar-container"><span class="avatar-sample avatar-sample--sun" role="img" aria-label="掲載イメージ用のサンプルアイコン"></span></div>
-  <h3 class="participant-name">サンプル 06</h3>
-  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--neutral"><span>未回答</span></span><span class="participant-tag">#ゲーム</span><span class="participant-tag">#歌</span></div>
+<article class="participant-card" data-participant-id="rio0313">
+  <div class="avatar-container"><img class="avatar-image" src="https://media.otobanana.com/public/assets/d87dc49f-439f-5f23-b546-344e91ae86fc/v1/md.webp" alt="リオのアイコン" width="168" height="168" loading="lazy" decoding="async"></div>
+  <h3 class="participant-name">リオ</h3>
+  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--female"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 8a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 13v8M8 17h8"/></svg><span>女性</span></span><span class="participant-tag">#雑談</span><span class="participant-tag">#相談</span></div>
   <div class="schedule-section"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h1M15 14h1M8 17h1"/></svg>配信予定</h4>
-    <ul class="schedule-list" id="schedule-static-5"><li><time datetime="2026-12-18T21:30:00+09:00"><span class="schedule-date">12/18(金)</span><span class="schedule-time">21:30〜</span></time></li><li><time datetime="2026-12-19T21:00:00+09:00"><span class="schedule-date">12/19(土)</span><span class="schedule-time">21:00〜</span></time></li><li><time datetime="2026-12-20T22:00:00+09:00"><span class="schedule-date">12/20(日)</span><span class="schedule-time">22:00〜</span></time></li></ul>
+    <ul class="schedule-list" id="schedule-static-5"><li class="schedule-note">平日 16:30ごろ〜（1日30分）</li></ul>
     <div class="schedule-expand"></div></div>
-  <blockquote class="participant-comment">初めての方も、いつもの方も大歓迎！
-好きな声と出会うきっかけになりますように。</blockquote>
-  <div class="profile-action"><button class="profile-button" type="button" disabled aria-disabled="true" aria-label="サンプル 06のプロフィール（サンプルのため未設定）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  <blockquote class="participant-comment">怖くないよ？コメントしてね？</blockquote>
+  <div class="profile-action"><a class="profile-button" href="https://otobanana.com/users/6302aa7c-0293-4490-afe9-c8b16d17cbf6" target="_blank" rel="noopener noreferrer" aria-label="リオのプロフィールを見る（新しいタブ）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></div>
+</article>
+<article class="participant-card" data-participant-id="ch1np_o_sake">
+  <div class="avatar-container"><img class="avatar-image" src="https://media.otobanana.com/public/assets/61f5390d-c1e3-4bab-ba38-380e6cd92c5e/v1/md.webp" alt="れいのアイコン" width="168" height="168" loading="lazy" decoding="async"></div>
+  <h3 class="participant-name">れい</h3>
+  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--female"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 8a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 13v8M8 17h8"/></svg><span>女性</span></span><span class="participant-tag">#雑談</span><span class="participant-tag">#猥談</span><span class="participant-tag">#おな枠</span></div>
+  <div class="schedule-section"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h1M15 14h1M8 17h1"/></svg>配信予定</h4>
+    <ul class="schedule-list" id="schedule-static-6"><li><time datetime="2026-12-22"><span class="schedule-date">12/22(火)</span><span class="schedule-time">時間未定</span></time></li><li><time datetime="2026-12-23"><span class="schedule-date">12/23(水)</span><span class="schedule-time">時間未定</span></time></li></ul>
+    <div class="schedule-expand"></div></div>
+  <blockquote class="participant-comment">仕事のストレスをオナニーで発散する痴女OL</blockquote>
+  <div class="profile-action"><a class="profile-button" href="https://otobanana.com/users/a92325b2-fdc4-4400-a43c-e0acec93deee" target="_blank" rel="noopener noreferrer" aria-label="れいのプロフィールを見る（新しいタブ）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></div>
+</article>
+<article class="participant-card" data-participant-id="xxr_0707">
+  <div class="avatar-container"><img class="avatar-image" src="https://media.otobanana.com/public/assets/02cfe011-be55-563a-97c9-ffc8220798db/v1/md.webp" alt="る@12/18〜20イベント初参加🫧のアイコン" width="168" height="168" loading="lazy" decoding="async"></div>
+  <h3 class="participant-name">る@12/18〜20イベント初参加🫧</h3>
+  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--female"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 8a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 13v8M8 17h8"/></svg><span>女性</span></span><span class="participant-tag">#雑談</span><span class="participant-tag">#猥談</span><span class="participant-tag">#おな枠</span></div>
+  <div class="schedule-section"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h1M15 14h1M8 17h1"/></svg>配信予定</h4>
+    <ul class="schedule-list" id="schedule-static-7"><li><time datetime="2026-12-19"><span class="schedule-date">12/19(土)</span><span class="schedule-time">時間未定</span></time></li><li><time datetime="2026-12-20"><span class="schedule-date">12/20(日)</span><span class="schedule-time">時間未定</span></time></li></ul>
+    <div class="schedule-expand"></div></div>
+  <blockquote class="participant-comment">初めてイベントに参加するので何もわかりませんが楽しいといいなと思います。</blockquote>
+  <div class="profile-action"><a class="profile-button" href="https://otobanana.com/users/a2bf0438-fc1e-436e-9477-f5c7009d5e6b" target="_blank" rel="noopener noreferrer" aria-label="る@12/18〜20イベント初参加🫧のプロフィールを見る（新しいタブ）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></div>
+</article>
+<article class="participant-card" data-participant-id="d4ruko">
+  <div class="avatar-container"><img class="avatar-image" src="https://media.otobanana.com/public/assets/910806d4-7834-4b4a-b309-8fd8d521a941/v1/md.webp" alt="🐶 だぁ❕のアイコン" width="168" height="168" loading="lazy" decoding="async"></div>
+  <h3 class="participant-name">🐶 だぁ❕</h3>
+  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--female"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 8a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 13v8M8 17h8"/></svg><span>女性</span></span><span class="participant-tag">#おな枠</span></div>
+  <div class="schedule-section"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h1M15 14h1M8 17h1"/></svg>配信予定</h4>
+    <ul class="schedule-list" id="schedule-static-8"><li class="schedule-note">不定期</li></ul>
+    <div class="schedule-expand"></div></div>
+  <blockquote class="participant-comment">推鳴乱(おなら)で推せる女、だぁです🐶</blockquote>
+  <div class="profile-action"><a class="profile-button" href="https://otobanana.com/users/2ee25333-630a-435a-9ac9-d064258510dd" target="_blank" rel="noopener noreferrer" aria-label="🐶 だぁ❕のプロフィールを見る（新しいタブ）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></div>
+</article>
+<article class="participant-card" data-participant-id="mralen">
+  <div class="avatar-container"><img class="avatar-image" src="https://media.otobanana.com/public/assets/4e9866e0-49b3-5c0f-b353-e34242399aad/v1/md.webp" alt="あれんのアイコン" width="168" height="168" loading="lazy" decoding="async"></div>
+  <h3 class="participant-name">あれん</h3>
+  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--male"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 15a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM13 11l7-7M15 4h5v5"/></svg><span>男性</span></span><span class="participant-tag">#雑談</span><span class="participant-tag">#おな枠</span></div>
+  <div class="schedule-section"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h1M15 14h1M8 17h1"/></svg>配信予定</h4>
+    <ul class="schedule-list" id="schedule-static-9"><li><time datetime="2026-12-18"><span class="schedule-date">12/18(金)</span><span class="schedule-time">23:00〜24:00</span></time></li><li><time datetime="2026-12-20"><span class="schedule-date">12/20(日)</span><span class="schedule-time">23:00〜24:00</span></time></li></ul>
+    <div class="schedule-expand"></div></div>
+  <blockquote class="participant-comment">高校の先生のえっちな素顔、覗きにきませんか？</blockquote>
+  <div class="profile-action"><a class="profile-button" href="https://otobanana.com/users/9f52ed6f-7cd7-4f0c-b464-ada56fcbc3e7" target="_blank" rel="noopener noreferrer" aria-label="あれんのプロフィールを見る（新しいタブ）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></div>
+</article>
+<article class="participant-card" data-participant-id="yusuke5702">
+  <div class="avatar-container"><img class="avatar-image" src="https://media.otobanana.com/public/assets/a8e9323c-2da1-5c33-b831-43f893e2fabd/v1/md.webp" alt="ゆうすけのアイコン" width="168" height="168" loading="lazy" decoding="async"></div>
+  <h3 class="participant-name">ゆうすけ</h3>
+  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--male"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 15a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM13 11l7-7M15 4h5v5"/></svg><span>男性</span></span><span class="participant-tag">#雑談</span><span class="participant-tag">#猥談</span><span class="participant-tag">#寝落ち・おやすみ</span></div>
+  <div class="schedule-section"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h1M15 14h1M8 17h1"/></svg>配信予定</h4>
+    <ul class="schedule-list" id="schedule-static-10"><li><time datetime="2026-12-19"><span class="schedule-date">12/19(土)</span><span class="schedule-time">00:00〜02:00</span></time></li><li><time datetime="2026-12-20"><span class="schedule-date">12/20(日)</span><span class="schedule-time">00:00〜02:00</span></time></li></ul>
+    <div class="schedule-expand"></div></div>
+  <blockquote class="participant-comment">コメントなんでも拾います(´ω｀)どんとこい♪</blockquote>
+  <div class="profile-action"><a class="profile-button" href="https://otobanana.com/users/accc1595-54a7-490a-b4f5-9cfb083bc9d6" target="_blank" rel="noopener noreferrer" aria-label="ゆうすけのプロフィールを見る（新しいタブ）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></div>
+</article>
+<article class="participant-card" data-participant-id="hakuyoudayo">
+  <div class="avatar-container"><img class="avatar-image" src="https://media.otobanana.com/public/assets/eacd6d1e-ee58-487a-b089-a12c0dbca243/v1/md.webp" alt="白羊⛩️🐑のアイコン" width="168" height="168" loading="lazy" decoding="async"></div>
+  <h3 class="participant-name">白羊⛩️🐑</h3>
+  <div class="participant-tags"><span class="participant-tag participant-tag--gender participant-tag--male"><svg class="gender-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 15a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM13 11l7-7M15 4h5v5"/></svg><span>男性</span></span><span class="participant-tag">#雑談</span><span class="participant-tag">#猥談</span><span class="participant-tag">#作業・勉強</span><span class="participant-tag">#寝落ち・おやすみ</span></div>
+  <div class="schedule-section"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h1M15 14h1M8 17h1"/></svg>配信予定</h4>
+    <ul class="schedule-list" id="schedule-static-11"><li><time datetime="2026-12-18"><span class="schedule-date">12/18(金)</span><span class="schedule-time">21:00〜25:00</span></time></li><li><time datetime="2026-12-19"><span class="schedule-date">12/19(土)</span><span class="schedule-time">21:00〜25:00</span></time></li><li><time datetime="2026-12-20"><span class="schedule-date">12/20(日)</span><span class="schedule-time">21:00〜24:00</span></time></li></ul>
+    <div class="schedule-expand"></div></div>
+  <blockquote class="participant-comment">僕を味見してみませんか？つ白羊</blockquote>
+  <div class="profile-action"><a class="profile-button" href="https://otobanana.com/users/a33f49b8-f88b-466a-88d6-a416cdf1b8cf" target="_blank" rel="noopener noreferrer" aria-label="白羊⛩️🐑のプロフィールを見る（新しいタブ）"><span>プロフィールを見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></div>
 </article>
 <!-- STATIC_PARTICIPANTS_END --></section>
     <div id="empty-state" class="empty-state" hidden>
@@ -247,7 +308,7 @@
   </main>
   <footer class="site-footer wrap">
     <span class="footer-flower" aria-hidden="true">✳</span>
-    <a id="footer-event-link" href="https://otobanana.com/" rel="noopener">OTOBANANAへ<span aria-hidden="true"> ↗</span></a>
+    <a id="footer-event-link" href="https://otobanana.com/events/d4e114b5-5ac1-4ac2-b984-abc26f09ed2c" rel="noopener">イベント詳細を見る<span aria-hidden="true"> ↗</span></a>
     <small>OTOBANANA</small>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
